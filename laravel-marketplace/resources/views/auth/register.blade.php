@@ -5,7 +5,7 @@
 @section('content')
     <h1>Register</h1>
 
-    <form action="{{ route('register') }}" method="POST">
+    <form action="{{ route('register.store') }}" method="POST">
         @csrf
 
         <div class="form-group">

@@ -6,6 +6,8 @@ use Illuminate\Http\Request;
 
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
+use App\Http\Requests\RegisterUserRequest;
+use App\Models\User;
 
 class AuthController extends Controller
 {
@@ -38,22 +40,22 @@ class AuthController extends Controller
         return redirect('/');
     }
 
-    public function register (Request $request): RedirectResponse
+    public function showRegistrationForm()
     {
-        // $validatedData = $request->validate([
-        //     'name' => ['required', 'string', 'max:255'],
-        //     'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
-        //     'password' => ['required', 'string', 'min:8', 'confirmed'],
-        // ]);
+        return view('auth.register');
+    }
 
-        // $user = \App\Models\User::create([
-        //     'name' => $validatedData['name'],
-        //     'email' => $validatedData['email'],
-        //     'password' => bcrypt($validatedData['password']),
-        // ]);
+    public function register (RegisterUserRequest $request): RedirectResponse
+    {
+        $validated = $request->validated();
 
-        // Auth::login($user);
+        User::create($validated);
 
         return redirect('/ads');
+    }
+
+    public function showLoginForm()
+    {
+        return view('auth.login');
     }
 }

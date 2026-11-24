@@ -8,6 +8,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Requests\RegisterUserRequest;
 use App\Models\User;
+use Illuminate\Auth\Events\Registered;
 
 class AuthController extends Controller
 {
@@ -19,15 +20,13 @@ class AuthController extends Controller
         ]);
 
         if (Auth::attempt($credentials)) {
-            // Authentication passed...
             $request->session()->regenerate();
             return redirect()->intended();
         }
 
         return back()->withErrors([
             'email' => 'The provided credentials do not match our records.',
-        ]) //->onlyInput('email')
-        ;
+        ])->onlyInput('email');
     }
 
     public function logout(Request $request): RedirectResponse
@@ -49,9 +48,15 @@ class AuthController extends Controller
     {
         $validated = $request->validated();
 
-        User::create($validated);
+        $user = User::create($validated);
 
-        return redirect('/ads');
+        event(new Registered($user));
+
+        Auth::login($user);
+        $request->session()->regenerate();
+
+        return redirect('/email/verify')
+        ->with('message', 'Registration successful! Please verify your email address.');
     }
 
     public function showLoginForm()

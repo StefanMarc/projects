@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 
 use App\Models\Ad;
+use App\Http\Requests\StoreAdRequest;
 
 class AdController extends Controller
 {
@@ -28,9 +29,17 @@ class AdController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreAdRequest $request)
     {
-        //
+        // WORK ON THIS
+        $validated = $request->validated();
+
+        $ad = new Ad($validated);
+        $ad->user_id = auth()->id();
+        $ad->save();
+
+        return redirect()->route('ads.index')
+            ->with('message', 'Ad created successfully!');
     }
 
     /**

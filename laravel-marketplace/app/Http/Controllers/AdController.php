@@ -55,9 +55,10 @@ class AdController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Ad $ad)
     {
-        //
+        $categories = Category::all();
+        return view('ads.edit', compact('ad', 'categories'));
     }
 
     /**

@@ -11,7 +11,20 @@
     <li><a href="{{ route('ads.create') }}">Create new ad</a></li>
     <ul>
         @foreach ($ads as $ad)
-            <li>{{ $ad->title }} - Requested price: {{ $ad->price }}</li>
+            <div class='ad'>
+                <div class='ad-info'>
+                    <li>{{ $ad->title }} - {{ $ad->price }}</li>
+                    <p>{{ $ad->description }}</p>
+                </div>
+                <div class='ad-actions'>
+                    <a href="{{ route('ads.edit', $ad->id) }}">Edit</a>
+                    <form action="{{ route('ads.destroy', $ad->id) }}" method="POST" style="display:inline;">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit">Delete</button>
+                    </form>
+                </div>
+            </div>
         @endforeach
     </ul>
 

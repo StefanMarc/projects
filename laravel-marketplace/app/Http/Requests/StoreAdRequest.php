@@ -26,6 +26,7 @@ class StoreAdRequest extends FormRequest
             'title' => ['required', 'string', 'max:255'],
             'description' => ['required', 'string'],
             'price' => ['required', 'numeric', 'min:0', 'regex:/^\d+(\.\d{1,2})?$/'],
+            'category_id' => ['nullable', 'integer', 'exists:categories,id'],
         ];
     }
 }

@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 
 use App\Models\Ad;
 use App\Http\Requests\StoreAdRequest;
+use App\Models\Category;
 
 class AdController extends Controller
 {
@@ -23,7 +24,8 @@ class AdController extends Controller
      */
     public function create()
     {
-        return view('ads.create');
+        $categories = Category::all();
+        return view('ads.create', compact('categories'));
     }
 
     /**

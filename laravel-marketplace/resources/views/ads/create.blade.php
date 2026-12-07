@@ -23,6 +23,13 @@
             <input type="number" name="price" id="price" class="form-control" step="0.01" required>
         </div>
 
+        @foreach($categories as $category)
+            <div class="form-group">
+                <input type='radio' name="category_id" id="category" value="{{ $category->id }}">
+                <label for="category-{{ $category->id }}">{{ $category->name }}</label> 
+            </div>
+        @endforeach
+
         <button type="submit" class="btn btn-primary">Create Ad</button>
     </form>
 @endsection

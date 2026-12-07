@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 class Ad extends Model
 {
     use HasFactory;
+
+    protected $fillable = ['title', 'description', 'price', 'category_id'];
     
     public function user()
     {

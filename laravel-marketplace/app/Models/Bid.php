@@ -8,6 +8,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 class Bid extends Model
 {
     use HasFactory;
+
+    protected $fillable = ['amount'];
     
     public function ad()
     {

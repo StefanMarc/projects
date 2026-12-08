@@ -8,10 +8,15 @@
     @if($ads->isEmpty())
         <p>No ads available.</p>
     @else
-        <ul>
+        <div class="ads-list">
             @foreach($ads as $ad)
-                <li>{{ $ad->title }} - {{ $ad->description }}</li>
+                <a href="{{ route('ads.show', $ad) }}">
+                    <div class="ad-item">
+                        <h2>{{ $ad->title }}</h2>
+                        <p>{{ $ad->description }}</p>
+                    </div>
+                </a>
             @endforeach
-        </ul>
+        </div>
     @endif
 @endsection

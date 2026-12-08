@@ -20,9 +20,10 @@ class BidFactory extends Factory
      */
     public function definition(): array
     {
+        $ad = Ad::inRandomOrder()->first();
         return [
-            'amount' => $this->faker->randomFloat(2, 1, 1000),
-            'ad_id' => Ad::inRandomOrder()->first()->id,
+            'ad_id' => $ad->id,
+            'amount' => $this->faker->randomFloat(2, 1, $ad->price),
             'user_id' => User::inRandomOrder()->first()->id,
         ];
     }

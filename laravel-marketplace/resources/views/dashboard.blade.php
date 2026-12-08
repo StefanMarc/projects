@@ -18,7 +18,8 @@
                 </div>
                 <div class='ad-actions'>
                     <a href="{{ route('ads.edit', $ad->id) }}">Edit</a>
-                    <form action="{{ route('ads.destroy', $ad->id) }}" method="POST" style="display:inline;">
+                    <form action="{{ route('ads.destroy', $ad->id) }}" method="POST" style="display:inline;"
+                    onsubmit="return confirm('Are you sure? This action cannot be undone.')">
                         @csrf
                         @method('DELETE')
                         <button type="submit">Delete</button>

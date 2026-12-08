@@ -6,6 +6,8 @@ use Illuminate\Http\Request;
 
 use App\Models\Ad;
 use App\Http\Requests\StoreAdRequest;
+use App\Http\Requests\EditAdRequest;
+use App\Http\Requests\DeleteAdRequest;
 use App\Models\Category;
 
 class AdController extends Controller
@@ -47,15 +49,16 @@ class AdController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Ad $ad)
     {
-        //
+        $bids = $ad->bids()->orderBy('amount', 'desc')->get();
+        return view('ads.show', compact('ad', 'bids'));
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Ad $ad)
+    public function edit(Request $request, Ad $ad)
     {
         $categories = Category::all();
         return view('ads.edit', compact('ad', 'categories'));
@@ -64,16 +67,23 @@ class AdController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(EditAdRequest $request, Ad $ad)
     {
-        //
+        $validated = $request->validated();
+        $ad->update($validated);
+
+        return redirect()->route('ads.index')
+            ->with('message', 'Ad updated successfully!');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(DeleteAdRequest $request, Ad $ad)
     {
-        //
+        $ad->delete();
+
+        return redirect()->route('ads.index')
+            ->with('message', 'Ad deleted successfully!');
     }
 }

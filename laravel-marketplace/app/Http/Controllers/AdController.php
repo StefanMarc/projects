@@ -15,10 +15,20 @@ class AdController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $ads = Ad::all();
-        return view('ads.index', compact('ads'));
+        // DOES NOT WORK!!
+        $ads = Ad::query()
+            ->when(
+                $request->filled('category_id'),
+                fn ($query) => $query->where('category_id', $request->category)
+            )
+            ->latest()
+            ->paginate(5)
+            ->withQueryString();
+
+        $categories = Category::all();
+        return view('ads.index', compact('ads', 'categories'));
     }
 
     /**

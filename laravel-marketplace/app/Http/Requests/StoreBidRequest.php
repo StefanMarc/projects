@@ -22,9 +22,17 @@ class StoreBidRequest extends FormRequest
      */
     public function rules(): array
     {
-        
+        $highestBid = $this->ad->bids()->max('amount');
+        $minimum = $highestBid ?? 0;
+        $price = $this->ad->price;
+
         return [
-            'amount' => ['numeric', 'required', 'min:0'],
+            'amount' => [
+                'required',
+                'numeric',
+                'gt:' . $highestBid,
+                'lte:' . $price
+            ],
         ];
     }
 }

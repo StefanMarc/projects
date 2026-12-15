@@ -31,4 +31,6 @@
                 <button type="submit" class="btn btn-primary">Submit Bid</button>
             </form>
         @endif
+
+        @if
 @endsection

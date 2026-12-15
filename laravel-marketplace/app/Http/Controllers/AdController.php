@@ -17,18 +17,23 @@ class AdController extends Controller
      */
     public function index(Request $request)
     {
-        // DOES NOT WORK!!
+        $search = trim($request->input('search', ''));
+
         $ads = Ad::query()
             ->when(
-                $request->filled('category_id'),
-                fn ($query) => $query->where('category_id', $request->category)
+                $search !== '',
+                fn ($query) => $query->whereFullText(['title', 'description'], $search)
+            )
+            ->when(
+                $request->input('category_id'),
+                fn ($query) => $query->where('category_id', $request->category_id)
             )
             ->latest()
-            ->paginate(5)
+            ->paginate(10)
             ->withQueryString();
 
         $categories = Category::all();
-        return view('ads.index', compact('ads', 'categories'));
+        return view('ads.index', compact('ads', 'categories', 'search'));
     }
 
     /**

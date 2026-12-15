@@ -8,7 +8,7 @@
     <p>Welcome to your dashboard!</p>
 
     <h2>Your Ads</h2>
-    <li><a href="{{ route('ads.create') }}">Create new ad</a></li>
+    <a href="{{ route('ads.create') }}">Create new ad</a>
     <ul>
         @foreach ($ads as $ad)
             <div class='ad'>
@@ -16,6 +16,7 @@
                     <li>{{ $ad->title }} - {{ $ad->price }}</li>
                     <p>{{ $ad->description }}</p>
                 </div>
+                
                 <div class='ad-actions'>
                     <a href="{{ route('ads.edit', $ad->id) }}">Edit</a>
                     <form action="{{ route('ads.destroy', $ad->id) }}" method="POST" style="display:inline;"
@@ -30,11 +31,16 @@
     </ul>
 
     <h2>Your Messages</h2>
-    <ul>
+    <div>
         @foreach ($messages as $message)
-            <li>{{ $message->content }}</li>
+            <a href="{{ route('ads.show', $message->ad) }}">
+                <div class="ad-message">
+                    <h3>{{ $message->ad->title }}</h3>
+                    <p>{{ $message->content }}</p>
+                </div>
+            </a>
         @endforeach
-    </ul>
+    </div>
 
     <h2>Your Bids</h2>
     <ul>

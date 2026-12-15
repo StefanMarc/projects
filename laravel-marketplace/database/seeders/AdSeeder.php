@@ -14,6 +14,6 @@ class AdSeeder extends Seeder
      */
     public function run(): void
     {
-        Ad::factory()->count(10)->create();
+        Ad::factory()->count(100)->create();
     }
 }

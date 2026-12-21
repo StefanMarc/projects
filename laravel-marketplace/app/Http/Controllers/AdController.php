@@ -50,7 +50,6 @@ class AdController extends Controller
      */
     public function store(StoreAdRequest $request)
     {
-        // WORK ON THIS
         $validated = $request->validated();
 
         $ad = new Ad($validated);
@@ -66,8 +65,9 @@ class AdController extends Controller
      */
     public function show(Ad $ad)
     {
+        $messages = $ad->messages()->orderBy('created_at', 'desc')->get();
         $bids = $ad->bids()->orderBy('amount', 'desc')->get();
-        return view('ads.show', compact('ad', 'bids'));
+        return view('ads.show', compact('ad', 'bids', 'messages'));
     }
 
     /**

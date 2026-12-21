@@ -14,6 +14,17 @@ class MessageSeeder extends Seeder
      */
     public function run(): void
     {
-        Message::factory()->count(100)->create();
+        Message::factory()->count(100)
+        ->state(
+            function () {
+                $dateTime = fake()->dateTimeBetween('-1 year', 'now');
+
+                return [
+                    'created_at' => $dateTime,
+                    'updated_at' => $dateTime,
+                ];
+            }
+        )
+        ->create();
     }
 }

@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BidController;
+use App\Http\Controllers\MessageController;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Password;
@@ -13,6 +14,7 @@ use Illuminate\Support\Str;
 use App\Models\User;
 use Illuminate\Auth\Events\PasswordReset;
 use App\Http\Controllers\DashboardController;
+
 
 Route::redirect('/', '/ads');
 
@@ -111,3 +113,5 @@ Route::post('/reset-password', function (Request $request) {
 })->middleware('guest')->name('password.update');
 
 Route::post('/ads/{ad}/bids', [BidController::class, 'store'])->name('bids.store')->middleware('auth', 'verified');
+
+Route::post('/ads/{ad}', [MessageController::class, 'store'])->name('message.store')->middleware('auth', 'verified');

@@ -31,6 +31,32 @@
                 <button type="submit" class="btn btn-primary">Submit Bid</button>
             </form>
         @endif
+    </div>
 
-        @if
+    <div class="ad-messages">
+        @if($ad->messages->isEmpty())
+            <p>No messages available</p>
+        @elseif(auth()->user()->id == $ad->user_id)
+            @foreach($messages as $message)
+                <div class="message-info">
+                    <p><strong>{{ $message->user->name }}</strong> wrote: </p>
+                    <p>{{ $message->content }}</p>
+                    <time datetime="{{ $message->created_at->toISOString() }}">
+                        {{ $message->created_at->format('d-m-Y H:i')}}
+                    </time>
+                </div>
+                <form>
+                    <input type="text">
+                    <button type="submit">React</button>
+                </form>
+            @endforeach
+        @else
+            <form class="message-form">
+                <div class="form-group">
+                    <label for="message">Place a message: </label>                    
+                    <input type="text" name="message" id="message">
+                </div>
+            </form>
+        @endif
+    </div>
 @endsection

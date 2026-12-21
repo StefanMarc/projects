@@ -15,8 +15,8 @@ return new class extends Migration
             $table->id();
             $table->timestamps();
             $table->text('content');
-            $table->foreignId('ad_id')->constrained();
-            $table->foreignId('user_id')->constrained();
+            $table->foreignId('receiver_id')->constrained();
+            $table->foreignId('sender_id')->constrained();
         });
     }
 

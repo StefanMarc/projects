@@ -14,4 +14,10 @@ export const fetchBooks = async () => {
     const {data} = await axios.get('/api/books');
     if (!data) return
     books.value = data;
-}
+};
+
+export const createBook = async (newBook) => {
+    const {data} = await axios.post('/api/books', newBook);
+    if(!data) return
+    books.value = data;
+};

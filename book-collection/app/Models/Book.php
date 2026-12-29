@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 
-#[Fillable(['title', 'author_id'])]
+#[Fillable(['title', 'author_id', 'publication_date',])]
 class Book extends Model
 {
     use HasFactory;

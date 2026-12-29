@@ -55,16 +55,20 @@ class BookController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(StoreBookRequest $request, Book $book)
     {
-        //
+        $book->update($request->validated());
+
+        $books = Book::all();
+        return BookResource::collection($books);
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Book $book)
     {
-        //
+        $book->delete();
+        return response()->json(['message' => 'Book deleted succesfully']);
     }
 }

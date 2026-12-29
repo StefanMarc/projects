@@ -1,6 +1,8 @@
 <script setup>
-    import { fetchBooks } from "./../store";
-    import { getAllBooks } from "./../store";
+    import { fetchBooks, getAllBooks, deleteBook } from "./../store";
+    import { useRouter } from "vue-router";
+
+    const router = useRouter();
 
     fetchBooks();
 
@@ -17,6 +19,8 @@
             <td>{{ book.title }}</td>
             <td>{{ book.author_id }}</td>
             <td>{{ book.publication_date}}</td>
+            <button @click="router.push({name: 'books.edit', params: {id: book.id}})">Edit</button>
+            <button @click="deleteBook(book.id)">Delete</button>
         </tr>
     </table>
 </template>
